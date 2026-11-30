@@ -64,3 +64,19 @@ for (i in 1:length(trials)){
   extremediffmed<-simulateddiffmed[[i]][abs(simulateddiffmed[[i]])>=abs(obsmed)]
   pValuemed[[i]]<-length(extremediffmed)/trials[[i]]
   residualsmed[[i]]<-abs(pValuemed[[i]]-significancemed)}
+
+#Plot histograms/boxplots to visualise data
+rng<-c(-100, 100)
+par(mfrow = c(2, 2))
+boxplot(smallmean, main = "Small companies: mean gap",   ylab = "Pay gap (%)", ylim = rng,cex.lab = 1.6, cex.axis = 1.5, cex.main = 1.7)
+boxplot(smallmed,  main = "Small companies: median gap", ylab = "Pay gap (%)", ylim = rng, cex.lab = 1.6, cex.axis = 1.5, cex.main = 1.7)
+boxplot(largemean, main = "Large companies: mean gap",   ylab = "Pay gap (%)", ylim = rng,cex.lab = 1.6, cex.axis = 1.5, cex.main = 1.7)
+boxplot(largemed,  main = "Large companies: median gap", ylab = "Pay gap (%)", ylim = rng,cex.lab = 1.6, cex.axis = 1.5, cex.main = 1.7)
+summary(smallmed)
+summary(smallmean)
+summary(largemed)
+summary(largemean)
+IQR(smallmed)
+IQR(smallmean)
+IQR(largemed)
+IQR(largemean)
