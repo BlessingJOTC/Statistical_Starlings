@@ -1,0 +1,20 @@
+The task for Question 3 is to produce 'an exploration of the use of simulation to explore sampling distributions'.
+
+Before going about creating simulations, it should first be decided which sampling distributions are most worth our research and analysis. A good place to start might be defining what a sampling distribution is! It is a distribution of a particular statistic about some set of data, so all that is needed to create a sampling distribution is 1: the original distrubution of some data (e.g. Normal, Poisson) and 2: a statistic about it (e.g. mean, variance).
+
+There are a number of statistics we could consider:
+
+1) By far the most common statistic to consider in a sampling distribution is the mean of the data sample. Usually the motivation for taking multiple samples is precisely for finding an accurate mean! This is because the mean is a very important data point, as it can act as a representative for all the data in any calculations that are needed to be performed, and can be treated as the 'true' value of a measurement that might generally fluctuate. Essentially, the mean turns a random variable into a constant so is very useful for analysis.
+
+2) One may also want to collect multiple data values to try to calculate a measure of spread - how much something varies - this is useful in project planning for instance, as it is useful to know what scenarios and values it is reasonable to expect and have to prepare for. The variance or standard deviation of data though is usually only meaningful with reference to the mean as well, and has slightly less of an intuitive meaning. 
+
+3) In our simulations so far in this project, a common statistic we have been calculating from our simulations is 'the proportion of the time the observed data is greater than some value x', or in other words an estimate for P(X > x). This is a useful statistic to consider as it is particularly relevant to hypothesis testing, as the values we are considering can be adjusted to suit different significance levels, or to look at lower tails, or both at once.
+
+These different statistics follow different kinds of sampling distributions:
+
+1) Rather conveniently, the mean of any sample of data will converge to following a Normal distribution (as sample size increases), regardless of what distribution the data itself might follow. This makes it easy to carry out calculations, visualisations and comparisons across different sets of data as the mathematical basis for the inferences we are making stay the same. This sampling distribution happens to be of a standard form (x-bar follows N(mu, sigma^2/n) where mu and sigma are the mean and standard deviation of our source data distribution, and n is the size of the samples being taken). This means that programming languages such as R are well-equipped to examine, visualise and simulate these sampling distributions.
+
+2,3) For any other kind of statistic, its probability distribution depends very much on the distribution of the data, as well as the statistic being calculated from it. Some of these may follow simple, short forms but a lot of the time we have to consider the joint probablility distribution of many random variables at once, resulting in unwieldy formulas.
+
+So I think the way to go for now is very much to begin with looking at the CLT and Normal Distributions, perhaps examining the effects of changing our sample size and how that matches up with different numbers of simulations that we run, and also looking at how we can see the distributions converging to Normal, based on which distribution the data originally comes from. 
+
