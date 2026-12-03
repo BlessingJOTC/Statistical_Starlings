@@ -80,3 +80,38 @@ IQR(smallmed)
 IQR(smallmean)
 IQR(largemed)
 IQR(largemean)
+par(mfrow = c(2, 2))
+hist(smallmed,breaks=40)
+hist(smallmean,breaks=40)
+hist(largemed,breaks=30)
+hist(largemean, breaks=30)
+boxplotsdata <- cbind(smallmed, smallmean, largemed, largemean)
+par(mfrow = c(1, 1))
+boxplot(boxplotsdata,
+        names = c(" \nMedian for\nsmall companies",
+                  " \nMean for\nsmall companies",
+                  " \nMedian for\nlarge companies",
+                  " \nMean for\nlarge companies"),
+        ylab = "Pay difference between men and women (%)",
+        cex.lab = 0.8, cex.axis = 0.9)
+par(mfrow = c(2, 2))
+
+hist(smallmed,  breaks = 50, xlim = c(-100, 100),
+     main = "Median for small companies",
+     xlab = "Pay difference between men and women (%)",
+     cex.lab = 1.6, cex.axis = 1.5, cex.main = 1.7)
+
+hist(smallmean, breaks = 50, xlim = c(-100, 100),
+     main = "Mean for small companies",
+     xlab = "Pay difference between men and women (%)",
+     cex.lab = 1.6, cex.axis = 1.5, cex.main = 1.7)
+
+hist(largemed,  breaks = 15, xlim = c(-100, 100),
+     main = "Median for large companies",
+     xlab = "Pay difference between men and women (%)",
+     cex.lab = 1.6, cex.axis = 1.5, cex.main = 1.7)
+
+hist(largemean, breaks = 15, xlim = c(-100, 100),
+     main = "Mean for large companies",
+     xlab = "Pay difference between men and women (%)",
+     cex.lab = 1.6, cex.axis = 1.5, cex.main = 1.7)
