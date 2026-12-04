@@ -24,10 +24,6 @@ s <- sum(statsCats)
 
 # We now assume H_0 is true
 
-# p-value for p = 0.31 with observed s (= 10)
-# pbinom(q, size, prob) = P(Y <= q), we want P(Y >= 10) = 1 - P(Y <= 9) = pbinom(q - 1, size, prob, lower.tail = FALSE)
-true_p_value <- pbinom(q = s - 1, size = n, prob = 0.31, lower.tail = FALSE)
-
 # Monte Carlo simulation
 
 N <- 10000 # Number of trials
@@ -39,11 +35,18 @@ for(i in 1:N){
 
 # Plots a histogram of simCats_S (The same way as was done in the book (1.3 Monte Carlo))
 hist(simCats_S, main = "")
-abline(v = c(s, n-s), lty = 1:2, col = 2, lwd = 2)
-legend("topleft", c("s", "reflect"), col = 2, lty = 1:2, lwd = 2, bty = "n")
+abline(v = s, lty = 1:2, col = 2, lwd = 2)
+legend("topleft", c("s"), col = 2, lty = 1:2, lwd = 2, bty = "n")
 
 # The p-value from our Monte Carlo trials
 p_value <- mean(simCats_S >= s)
+
+# The "true" p-value for p = 0.31 with observed s (= 10)
+# pbinom(q, size, prob) = P(Y <= q), we want P(Y >= 10) = 1 - P(Y <= 9) = pbinom(q - 1, size, prob, lower.tail = FALSE)
+true_p_value <- pbinom(q = s - 1, size = n, prob = 0.31, lower.tail = FALSE)
+
+# p_value for N = 10000 trials is approx 0.11 (2sf), if we're using 5% as the "standard" value of alpha, then we can't reasonably reject H0
+# So we can say that it's not unreasonable to think that the statisticians in the maths department don't own unusually many cats
 
 
 
