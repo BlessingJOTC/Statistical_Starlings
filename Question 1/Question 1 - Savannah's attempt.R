@@ -36,7 +36,7 @@ for(i in 1:N){
 # Plots a histogram of simCats_S (The same way as was done in the book (1.3 Monte Carlo))
 hist(simCats_S, main = "")
 abline(v = s, lty = 1:2, col = 2, lwd = 2)
-legend("topleft", c("s"), col = 2, lty = 1:2, lwd = 2, bty = "n")
+legend("topleft", "s", col = 2, lty = 1:2, lwd = 2, bty = "n")
 
 # The p-value from our Monte Carlo trials
 p_value <- mean(simCats_S >= s)
