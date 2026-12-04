@@ -5,7 +5,7 @@
 # 0 = Owns 0 cats (fail)
 # 1 = Owns 1 or more cats (success)
 statsCats = c(1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-               0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
               0, 0)
 
 n <- length(statsCats)
