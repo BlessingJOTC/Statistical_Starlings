@@ -1,0 +1,8 @@
+These are my "food for thought" notes on Q2
+
+We need assumptions for the mean and variance/standard deviation of the population, in this case being "there is no gender pay gap".
+It's clear (to me at least) from the data that N~(0,1) won't cut it as the population. I think that most of our discussion can be included without needing to include this.
+
+What exactly do we hope the data looks like if we can confidently say that there is no gender pay gap? Just from looking at the histogram I can comfortably say that it's not realistic to model the statistic using a normal distribution, because of how it's centred around men's pay (and thus is capped at 100 and skewed). I think that using s^2 is a bad shout, since we're testing a hypothesis using a statistic from our sample, which seems counterintuitive (this is mentioned in chapter 3 of MONTY, under "infamous t-test"). I've had a glance at that section just now, and I think it could be applicable (I want to focus on sorting q1 out, so I ask Blessing to take a look at this).
+
+The code itself for Blessing's answer looks good. I can't see any issues with it at a first glance.
