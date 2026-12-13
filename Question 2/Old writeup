@@ -1,0 +1,55 @@
+We decided to test using simulation whether the gender pay gap currently exists in the UK. (CITATION) In particular, we used the data for the \(n=4,827\) UK employers who had between 250 and 499 inclusive employees during the 2025 to 2026 reporting year. We decided to focus on the statistics "DiffMeanHourlyPercent", the percentage difference in men and women's mean pay, and "DiffMedianHourlyPercent", the percentage difference in men and women's median pay. For both statistics, a positive percentage means that men are paid more than women, and a negative percentage means that women are paid more than men. 
+
+We decided that our null hypothesis should be that the gender pay gap doesn't exist. To model this statistically, we tried to see if our data could be modelled under the standard normal distribution, \(X \sim N(0,1)\). We chose this because we thought that if the gap didn't exist, then the data should be centered around \(0\), and the standard deviation should be low, otherwise it could be inconclusive. 
+
+We initially overlaid a standard normal curve with our observed data to see how they compared. However, they were not close as we had expected. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Observed data vs standard normal.png}
+    \caption{Observed data histograms compared to the standard normal curve in blue}
+    \label{fig:placeholder}
+\end{figure}
+
+This is because of two reasons. The first is the very large peak at \(x=0\) which isn't typical of normal data. The second is due to the several large outliers and the significant skew of the data. This impacts both statistics, but moreso the "DiffMeanHourlyPercent", because the mean is more sensitive to extreme data. 
+
+We wondered if the large outliers were due to errors in data entry by these employers. Whilst this is plausible, they could plausibly be correct. 
+
+The calculation is \(\frac{\text{Men's Hourly Pay } - \text{ Women's Hourly Pay}}{\text{Men's Hourly Pay}}\times100\).
+
+Since women cannot be paid negative rates, we are bounded above by \(100 \%\). However, there is no upper bound for women's pay as men's pay approaches \(0\), and so there's no lower bound on the value these statistics can take.
+
+After doing Monte-Carlo estimation using the rnorm function in R with \(N=10,000\), (CITE MONTY), we wanted to see how many of our simulations were at least as extreme as our observed data. After getting a p-value of \(0\), we looked at this graphically. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{MC observed data vs simulated value standard normal.png}
+    \caption{Our observed data vs the simulated values in red}
+    \label{fig:placeholder}
+\end{figure}
+
+Our zero p-value and being able to see how our simulated values fall very far away from our observed data led us to reject this hypothesis. However, it's not immediately obvious whether this is due to the mean not being \(0\), or the standard deviation not being \(1\). This null hypothesis seems flawed because we don't know how noisy the pay data is.
+
+We decided to repeat this method with the new hypothesis that our data can be modelled \(X \sim (0,s^2)\), where \(s\) is the sample standard deviation. This fixes the unrealistically low variance from before whilst still allowing us to see if the data is centred around \(0\),
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{observed data vs general normal.png}
+    \caption{Observed data histogram vs our new normal hypothesis in blue}
+    \label{fig:placeholder}
+\end{figure}
+
+We can see that whilst our observed data fits more closely to the blue curves, we are still not seeing the normal shape we'd expect, due to the aforementioned large peak and outliers.
+
+Because of this, when we run our Monte-Carlo simulations again with \(N=10,000\), we still receive a p-value of \(0\) for both DiffMeanHourlyPercent and DiffMedianHourlyPercent. 
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{MC observed data vs simulated value general normal.png}
+    \caption{Our observed data vs the simulated values in red}
+    \label{fig:placeholder}
+\end{figure}
+
+Our observed data is still very far away from our simulated values and so we should reject this hypothesis too. 
+
+However, now we wonder if we should accept the fact that the data is normal at all. The data doesn't look particularly normal when compared to the blue normal curves and so this is only a crude approximation. Perhaps a better method would be to do a non-parametric simulation where we don't assume the data is normal to begin with, which should provide more reliable results. 
