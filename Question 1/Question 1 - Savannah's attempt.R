@@ -50,7 +50,3 @@ true_p_value <- pbinom(q = s - 1, size = n, prob = 0.31, lower.tail = FALSE)
 
 # p_value for N = 10000 trials is approx 0.11 (2sf), if we're using 5% as the "standard" value of alpha, then we can't reasonably reject H0
 # So we can say that it's not unreasonable to think that the statisticians in the maths department don't own unusually many cats
-
-
-
-
