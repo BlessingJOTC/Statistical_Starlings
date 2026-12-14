@@ -1,3 +1,6 @@
+install.packages("latex2exp")
+library("latex2exp")
+
 # 31% of households own at least one cat (https://www.ukpetfood.org/industry-hub/data-statistics-/uk-pet-population-.html#survey_methodology)
 
 # 10/22 members of the stats department own at least one cat [DATA]
@@ -34,9 +37,9 @@ for(i in 1:N){
 }
 
 # Plots a histogram of simCats_S (The same way as was done in the book (1.3 Monte Carlo))
-hist(simCats_S, main = "")
-abline(v = s, lty = 1:2, col = 2, lwd = 2)
-legend("topleft", "s", col = 2, lty = 1:2, lwd = 2, bty = "n")
+hist(simCats_S, cex.axis = 1.4, cex.lab = 1.4, cex.main = 1.4, main = "Monte Carlo Simulations for \nAt Least One Cat Owned", xlab = TeX("$S_{22}$"))
+abline(v = s, lty = 1:2, col = "#44AA99", lwd = 4)
+legend("topright", cex = 1.4, TeX("$s_{22}$"), col = "#44AA99", lty = 1:2, lwd = 4, bty = "n")
 
 # The p-value from our Monte Carlo trials
 p_value <- mean(simCats_S >= s)
